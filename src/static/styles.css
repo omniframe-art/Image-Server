@@ -1,0 +1,323 @@
+/* styles.css */
+:root{
+    --white: #F4F4F5;
+    --black: #101113;
+    --green: #334144;
+    --beige: #6e695d;
+    --orange: #772912;
+}
+#imageContainer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    max-height: 90vh;
+    margin-top: 10px;
+}
+
+#imagePreviewContainer {
+    flex-shrink: 0;
+    border: 1px solid #ccc;
+    max-width: 60vw;
+    max-height: 100%;
+    margin-right: 20px;
+    padding: 10px;
+}
+
+#imagePreview {
+    max-width: 100%;
+    max-height: 90vh;
+}
+
+
+#imageAdjustments {
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    gap: 20px; 
+}
+
+.adjustment-control {
+    display: flex;
+    flex-direction: column;
+}
+
+.adjustment-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.adjustment-control input[type="range"] {
+    width: 100%;
+}
+
+/*******************************************/
+
+/* styles.css */
+
+/* Background color for the entire page */
+body {
+    background-color: var(--black);
+    color: var(--white);
+}
+
+/* General text color */
+h1, h2, h3, h4, h5, h6, p, label, span {
+    color: var(--white);
+}
+
+/* Navbar background and text color */
+.navbar {
+    background-color: var(--black);
+    color: var(--white);
+    font-size: 12px;
+}
+
+.navbar a {
+    color: var(--white);
+}
+
+
+/* Button styling */
+.btn-primary {
+    background-color: var(--beige);
+    border-color: var(--beige);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: #3A4445;
+    border-color: #3A4445;
+}
+
+.btn-secondary {
+    background-color: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+}
+
+
+/* Form inputs */
+input[type="text"],
+input[type="file"],
+input[type="range"],
+button {
+    background-color: var(--black);
+    color: var(--white);
+    border: 1px solid var(--beige);
+}
+
+input[type="text"]::placeholder {
+    color: var(--white);
+}
+
+input[type="file"]::file-selector-button {
+    background-color: var(--beige);
+    color: var(--white);
+}
+
+
+label, .adjustment-label span {
+    color: var(--white);
+}
+
+input[type="range"] {
+    background-color: var(--white);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    background-color: var(--green);
+    border: 2px solid var(--beige);
+}
+
+.btn-group .btn {
+    background-color: var(--black);
+    color: var(--white);
+    border-color: var(--beige);
+}
+
+.btn-group .btn:hover {
+    background-color: var(--beige);
+}
+
+
+#saveButton {
+    background-color: var(--beige);
+    border-color: var(--beige);
+    color: var(--white);
+}
+
+#saveButton:hover {
+    background-color: #3A4445;
+    border-color: #3A4445;
+}
+
+.btn-group .btn.selected,
+.btn-group .btn[aria-pressed="true"],
+.btn-group .btn:focus,
+.btn-group .btn:hover {
+    background-color: var(--green) !important;
+    border-color: var(--green) !important;
+    color: var(--white) !important;
+    box-shadow: none !important; 
+}
+
+.btn-group .btn.active,
+.btn-group .btn:active {
+    background-color: var(--green) !important;
+    border-color: var(--green) !important;
+    color: var(--white) !important;
+}
+
+
+#imageSelection img {
+    max-width: 100px;
+    margin: 5px;
+}
+
+#imageSelection {
+    max-width: 100%; 
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: var(--black);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--beige);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--beige);
+}
+
+.img-container {
+    max-height: 70vh;
+    margin: 20px;
+}
+
+.img-container img {
+    max-width: 100%;
+}
+
+/* Cropper.js custom styling */
+.cropper-view-box,
+.cropper-face {
+    border-radius: 0;
+}
+
+.cropper-line,
+.cropper-point {
+    background-color: var(--beige);
+}
+
+.upload-controls {
+    margin-bottom: 20px;
+}
+
+.upload-controls form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.upload-controls input[type="file"] {
+    flex: 1;
+    min-width: 300px;
+}
+
+.context-menu {
+    position: fixed;
+    background-color: var(--white);
+    /*border: 1px solid #776D5D;*/
+    padding: 5px 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transform: translate(-50%, -50%);
+    min-width: 150px;
+}
+
+.menu-item {
+    padding: 8px 15px;
+    cursor: pointer;
+    color: var(--black);
+    font-size: 14px;
+}
+
+.menu-item:hover {
+    background-color: var(--green);
+}
+
+.delete-image {
+    color: #dc3545;
+}
+
+.delete-image:hover {
+    background-color: #dc3545;
+    color: var(--white);
+}
+
+.display-image {
+    color: var(--green);  /* Bootstrap success green */
+}
+
+.display-image:hover {
+    background-color: var(--green);
+    color: var(--white);
+}
+
+.chart-container {
+    background-color: var(--black);
+    border: 1px solid var(--beige);
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.queue-container {
+    overflow-x: auto;
+    margin-bottom: 20px;
+    background: var(--black);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--beige);
+}
+
+#imageQueue {
+    display: flex;
+    gap: 15px;
+}
+
+.queue-item {
+    flex: 0 0 auto;
+    width: 200px;
+}
+
+.queue-artwork-container {
+    height: 200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--black);
+    border-radius: 8px;
+}
+
+.queue-artwork-container img {
+    flex: 1;
+    height: 80%;
+    width: auto;
+    object-fit: contain;
+    padding: 10px;
+}
+
+.queue-caption {
+    padding: 8px;
+    background: var(--black);
+    height: 20%;
+    text-align: center;
+}

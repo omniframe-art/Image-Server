@@ -1,0 +1,24 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environments
+.env
+.venv/
+venv/
+env/
+
+# OS files
+.DS_Store
+
+# Local databases
+src/devices.db
+
+# Keys and secrets
+keys/
+
+# Logs
+*.log
+*.tmp
+

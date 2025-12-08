@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omniframe Dashboard</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <script src="{{ url_for('static', filename='gallery.js') }}"></script>
+    
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container d-flex justify-content-start">
+            <a class="navbar-brand me-4" href="/">
+                <img src="https://omniframe-gallery.s3.us-east-2.amazonaws.com/omni_dashboard_logo.png" alt="Home" width="250" height="auto">
+            </a>
+            <a class="navbar-brand" href="/gallery" >Gallery</a>
+            <a class="navbar-brand" href="/artwork" >Upload</a>
+            <a class="navbar-brand" href="/waveform-editor" >Waveform Editor</a>
+            
+        </div>
+    </nav>
+
+
+
+    <div class="container">
+        <!-- Artist Creation Form -->
+        <form id="artist-form" method="POST" action="/gallery/create-artist">
+            <div class="form-group">
+                <label for="artist-name">Artist Name</label>
+                <input type="text" class="form-control" id="artist-name" name="artist_name" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Artist</button>
+        </form>
+
+        <!-- Gallery Grid -->
+        <div class="mt-5">
+            <h2>Gallery</h2>
+            <div id="gallery-grid" class="row">
+                <!-- Images will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add this CSS to your styles.css or in a style tag -->
+    <style>
+    .gallery-item {
+    margin-bottom: 20px;  /* Space between rows */
+}
+
+.artwork-container {
+    height: 250px;  /* Adjust this value to your desired height */
+    width: 100%;
+    flex-direction: column;
+    background: var(--black);
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.artwork-container img {
+    flex: 1;
+    height: 80%;
+    width: auto;
+    border-radius: 8px;
+    object-fit: contain;  /* This will maintain aspect ratio while filling the space */
+}
+
+.caption {
+    padding: 10px;
+    background: var(--black);
+    height: 20%;  /* Fixed height for caption */
+}
+
+.title {
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.artist {
+    font-size: 0.9em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+    .custom-context-menu {
+        display: none;
+        position: fixed;
+        background: white;
+        color: black;
+        border: 1px solid #ccc;
+        box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        border-radius: 4px;
+        z-index: 1000;
+    }
+
+    .custom-context-menu ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .custom-context-menu li {
+        padding: 8px 12px;
+        cursor: pointer;
+    }
+
+    .custom-context-menu li:hover {
+        background-color: #f0f0f0;
+    }
+    </style>
+
+    <div id="context-menu" class="custom-context-menu">
+        <ul>
+            <li data-action="display">Display</li>
+            <li data-action="addNext">Add Next</li>
+            <li data-action="addLast">Add Last</li>
+            <li data-action="edit">Edit</li>
+            <li data-action="delete">Delete</li>
+        </ul>
+    </div>
+</body>
+</html>
