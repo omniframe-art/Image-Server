@@ -44,7 +44,7 @@ Flask service and small web UI for uploading art, processing it for e‑paper fr
 ## Scripts
 - `scripts/firmware_upload.py`: bumps `scripts/firmware/version.txt` and uploads firmware + version to S3.
 - `scripts/image_upload.py`: quick S3 image upload example.
-- `scripts/update_server.py`: sync local `test-server` to EC2 over SSH and restart.
+- `scripts/update_server.py`: sync local `test-server` to your EC2 instance over SSH and restart. Set `EC2_HOST`, `EC2_USER` and `EC2_KEY_FILE` as environment variables first.
 
 ## Notes
 - Buckets/URLs default to placeholders in `src/config.py`—set them before use.

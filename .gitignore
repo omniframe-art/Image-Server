@@ -22,3 +22,6 @@ keys/
 *.log
 *.tmp
 
+
+*.pem
+ec2-user*

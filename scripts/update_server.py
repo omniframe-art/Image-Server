@@ -3,19 +3,17 @@ import os
 import time
 
 # AWS EC2 instance details
-#http://YOUR-EC2-HOST.compute.amazonaws.com:5000
 
-#ssh -i /path/to/your-ec2-key.pem your-ssh-user@YOUR_EC2_IP
-
-
-EC2_HOST = 'YOUR-EC2-HOST.compute.amazonaws.com'
-EC2_USER = 'your-ssh-user'
-KEY_FILE = '/path/to/your-ec2-key.pem'
+# Configure via environment variables (never commit hosts or keys):
+#   EC2_HOST=<your instance public DNS>  EC2_USER=<ssh user>  EC2_KEY_FILE=<path to .pem>
+EC2_HOST = os.environ['EC2_HOST']
+EC2_USER = os.environ['EC2_USER']
+KEY_FILE = os.environ['EC2_KEY_FILE']
 
 LOCAL_DIR = 'test-server'
-REMOTE_DIR = '/home/your-ssh-user/'
-SERVER_SCRIPT = '/home/your-ssh-user/app.py'
-LOG_FILE = '/home/your-ssh-user/server.log'
+REMOTE_DIR = f'/home/{EC2_USER}/'
+SERVER_SCRIPT = REMOTE_DIR + 'app.py'
+LOG_FILE = REMOTE_DIR + 'server.log'
 
 def upload_files(ssh):
     sftp = ssh.open_sftp()
